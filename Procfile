@@ -1,0 +1,1 @@
+web: streamlit run index.html --server.port=$PORT --server.address=0.0.0.0

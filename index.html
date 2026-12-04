@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital CV | Firda Usina</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #39232e;
+            background: #812d48;
+            padding: 25px;
+            min-height: 100vh;
+        }
+
+        /* BACKGROUND FOTO BLUR */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -15px;
+            background:
+                linear-gradient(
+                    rgba(91, 28, 54, 0.57),
+                    rgba(91, 28, 54, 0.67)
+                ),
+                url("background.jpeg") center/cover no-repeat;
+            filter: blur(7px);
+            z-index: -1;
+        }
+
+        /* NAVIGASI */
+        .navbar {
+            max-width: 1100px;
+            margin: 0 auto 25px;
+            padding: 13px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(255, 225, 234, 0.94);
+            border: 1px solid white;
+            border-radius: 40px;
+            box-shadow: 0 5px 20px rgba(50, 15, 30, 0.2);
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #70263f;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 10px 12px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #812d48;
+            color: white;
+        }
+
+        /* TOMBOL */
+        .top-buttons {
+            max-width: 1100px;
+            margin: 0 auto 12px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        button {
+            background: #812d48;
+            color: white;
+            border: 1px solid #e9b6c7;
+            border-radius: 25px;
+            padding: 11px 17px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c45a79;
+            transform: translateY(-2px);
+        }
+
+        /* LAYOUT UTAMA */
+        .cv {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            align-items: stretch;
+            gap: 0;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(40, 10, 25, 0.35);
+        }
+
+        /* SIDEBAR KIRI */
+        .sidebar {
+            background: #812d48;
+            color: white;
+            padding: 28px;
+            position: relative;
+        }
+
+        .photo {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            object-position: center top;
+            border: 5px solid #f8dce5;
+            border-radius: 18px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar h1 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .job {
+            color: #f4c4d2;
+            font-style: italic;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar h3 {
+            color: #f5b9cb;
+            font-size: 15px;
+            margin: 23px 0 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #bd7189;
+        }
+
+        .sidebar p,
+        .sidebar a {
+            color: white;
+            font-size: 13px;
+            line-height: 1.8;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .sidebar a:hover {
+            color: #f5b9cb;
+        }
+
+        .sidebar .contact-item {
+            margin-bottom: 5px;
+        }
+
+        /* KONTEN KANAN */
+        .main {
+            background: #fffaf8;
+            padding: 25px;
+        }
+
+        /* HOME */
+        .welcome {
+            background: linear-gradient(120deg, #f6d9e2, #fcebef);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 5px solid #c45a79;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome h2 {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 38px;
+            color: #812d48;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .welcome .decoration {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            font-size: 60px;
+            color: #c45a79;
+            opacity: 0.5;
+        }
+
+        /* PANEL SECTION */
+        .section {
+            background: #fff7f5;
+            border: 1px solid #f1cbd6;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+            scroll-margin-top: 20px;
+        }
+
+        .section:hover {
+            box-shadow: 0 5px 15px rgba(129, 45, 72, 0.10);
+            border-color: #c45a79;
+        }
+
+        .section summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 17px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #812d48;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .section summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .number {
+            color: #c45a79;
+            font-size: 17px;
+        }
+
+        .section summary::after {
+            content: "+";
+            margin-left: auto;
+            font-size: 22px;
+        }
+
+        .section[open] summary::after {
+            content: "−";
+        }
+
+        .section-content {
+            padding: 5px 22px 20px 55px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .section-content h3 {
+            color: #812d48;
+            font-size: 15px;
+            margin: 12px 0 3px;
+        }
+
+        .section-content ul {
+            padding-left: 20px;
+        }
+
+        /* SKILLS */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skills span {
+            background: #f2d5de;
+            color: #812d48;
+            padding: 9px 13px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* PORTFOLIO */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .project {
+            background: #f8e6eb;
+            border: 1px solid #efc5d2;
+            border-radius: 12px;
+            padding: 17px 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+            background: #f2d5de;
+        }
+
+        .project .symbol {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .project h3 {
+            color: #812d48;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .project p {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+       
+        /* RESPONSIVE HP */
+        @media (max-width: 800px) {
+            body {
+                padding: 12px;
+            }
+
+            .navbar {
+                border-radius: 18px;
+                gap: 3px;
+            }
+
+            .navbar a {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .cv {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                text-align: center;
+            }
+
+            .photo {
+                max-width: 280px;
+                height: 300px;
+            }
+
+            .main {
+                padding: 17px;
+            }
+
+            .welcome h2 {
+                font-size: 29px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .top-buttons {
+                justify-content: center;
+            }
+        }
+
+     
+    </style>
+</head>
+
+<body>
+
+
+    <!-- TOMBOL -->
+    <div class="cv">
+
+        <!-- SIDEBAR KIRI -->
+        <aside class="sidebar">
+
+            <img src="firda.jpeg" alt="Foto Firda Usina" class="photo">
+
+            <h1>Firda Usina</h1>
+            <p class="job">Informatics Engineering Student</p>
+
+            <h3>✉ CONTACT</h3>
+            <p class="contact-item">
+                Email: <a href="mailto:firdaussina27@gmail.com">firdaussina27@gmail.com</a>
+            </p>
+            <p class="contact-item">
+                Instagram: <a href="https://instagram.com/firda_usina" target="_blank">@firda_usina</a>
+            </p>
+            <p class="contact-item">Location: Aceh, Indonesia</p>
+
+            <h3>♡ PROFILE</h3>
+            <p>
+                Mahasiswa Teknik Informatika yang memiliki minat
+                dalam teknologi, komunikasi, public speaking,
+                organisasi, dan pengembangan solusi digital.
+            </p>
+
+        </aside>
+
+        <!-- KONTEN KANAN -->
+        <main class="main">
+
+            <!-- HOME -->
+            <section class="welcome" id="home">
+                <div class="decoration">♡</div>
+                <h2>Hello, I'm Firda!</h2>
+                <p>
+                    Welcome to my digital CV. Explore my education,
+                    skills, experiences, achievements, and projects.
+                </p>
+            </section>
+
+            <!-- ABOUT -->
+            <details class="section" id="about">
+                <summary>
+                    <span class="number">01.</span>
+                    About Me
+                </summary>
+                <div class="section-content">
+                    <p>
+                        Saya merupakan mahasiswa S1 Teknik Informatika
+                        Universitas Teuku Umar. Saya memiliki ketertarikan
+                        pada pengembangan teknologi digital, organisasi,
+                        komunikasi, dan kegiatan public speaking.
+                    </p>
+                </div>
+            </details>
+
+            <!-- EDUCATION -->
+            <details class="section" id="education">
+                <summary>
+                    <span class="number">02.</span>
+                    Education
+                </summary>
+                 <div class="section-content">
+                    <h3>Sekolah Menengah Atas (SMA)</h3>
+                    <p>SMAN 4 Wira Bangsa Meulaboh | 2021 – 2023</p>
+
+                    <h3>Universitas Teuku Umar</h3>
+                    <p>S1 Teknik Informatika | 2023 – Sekarang</p>
+                    <p>Fakultas Teknik</p>
+                </div>
+            
+            </details>
+
+            <!-- SKILLS -->
+            <details class="section" id="skills">
+                <summary>
+                    <span class="number">03.</span>
+                    Skills
+                </summary>
+                <div class="section-content">
+                    <div class="skills">
+                        <span>Public Speaking</span>
+                        <span>Communication</span>
+                        <span>Teamwork</span>
+                        <span>Microsoft Office</span>
+                        <span>Event Management</span>
+                    </div>
+                </div>
+            </details>
+
+            
+        <!-- EXPERIENCE & ACHIEVEMENT -->
+        <details class="section" id="experience">
+            <summary>
+                <span class="number">04.</span>
+                Experience & Achievement
+            </summary>
+
+            <div class="section-content">
+
+                <h3>ORGANIZATIONAL EXPERIENCE</h3>
+
+                <p><strong>HIMATIF UTU</strong></p>
+                <p>Sekretaris Divisi Informasi dan Komunikasi (2024–2025)</p>
+                <p>Anggota Divisi Dana dan Usaha (2025–2026)</p>
+
+                <h3>PUBLIC SPEAKING EXPERIENCE</h3>
+
+                <p><strong>Master of Ceremony & Moderator</strong></p>
+                <p>Terlibat dalam berbagai kegiatan kampus sejak 2024.</p>
+
+                <h3>ACHIEVEMENTS & AWARDS</h3>
+
+                <p><strong>Silver Medal – 3rd International Student Summit (ISS)</strong></p>
+                <p>Kuala Lumpur, Malaysia | 2026</p>
+
+                <p><strong>Juara III – UTU Awards 2025</strong></p>
+                <p>Kategori Business Startup</p>
+
+                <p><strong>P2MW 2025 dan 2026</strong></p>
+                <p>Lolos Pendanaan Tahap Nasional (KMI EXPO) Magelang dan Purwokerto, Jawa Tengah</p>
+
+                <h3>SCHOLARSHIP</h3>
+
+                <p><strong>PT Mifa Bersaudara Scholarship Recipient</strong></p>
+                <p>Beasiswa PT Mifa Bersaudara| 2025–2026</p>
+
+                <p><strong>Bank Indonesia Scholarship Recipient</strong></p>
+                <p>Beasiswa Bank Indonesia | 2026–2027</p>
+
+                
+
+            </div>
+        </details>
+
+            <!-- PORTFOLIO -->
+            <details class="section" id="portfolio">
+                <summary>
+                    <span class="number">05.</span>
+                    Portfolio
+                </summary>
+                <div class="section-content">
+                    <p><strong>WEBSITE YUKMAKAN</strong></p>
+                    <p>Website yang dibuat bersama tim AgriConnect</p>
+                   <p>
+                        <a href="https://yukmakan-4278c.web.app/" target="_blank">
+                            https://yukmakan-4278c.web.app/
+                        </a>
+                    </p>
+                    
+                    <p><strong>APLIKASI AQUAFCR</strong></p>
+                    <p>sebuah aplikasi untuk mengelola efesiensi penggunaan pakan dalam budidaya ikan</p>
+                   <p>
+                        <a href="https://uaskomputasiawan-kelompok8.streamlit.app/" target="_blank">
+                            https://uaskomputasiawan-kelompok8.streamlit.app/
+                        </a>
+                    </p>
+
+
+                    
+                </div>
+            </details>
+
+            <!-- CONTACT -->
+            <details class="section" id="contact">
+                <summary>
+                    <span class="number">06.</span>
+                    Contact Me
+                </summary>
+                <div class="section-content">
+                    <p>
+                        Email:
+                        <a href="mailto:firdaussina27@gmail.com">
+                            firdaussina27@gmail.com
+                        </a>
+                    </p>
+                    <p>
+                        Instagram:
+                        <a href="https://instagram.com/firda_usina" target="_blank">
+                            @firda_usina
+                        </a>
+                    </p>
+                </div>
+            </details>
+
+        </main>
+    </div>
+
+</body>
+</html>
