@@ -7,7 +7,7 @@ st.set_page_config(
     layout="wide"
 )
 
-with open("streamlit_index.html", "r", encoding="utf-8") as file:
+with open("index.html", "r", encoding="utf-8") as file:
     html_code = file.read()
 
 components.html(
